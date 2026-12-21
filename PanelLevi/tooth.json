@@ -1,0 +1,22 @@
+{
+  "format_version": 2,
+  "tooth": "local/panel-ll",
+  "version": "1.0.0",
+  "info": {
+    "name": "PanelLL",
+    "description": "Server administration panel mod ported from PanelBP to LeviLamina 1.0.1 (MCBE 1.21.51)",
+    "tags": ["platform:levilamina", "type:mod", "admin"]
+  },
+  "asset_url": "",
+  "prerequisites": {
+    "github.com/LiteLDev/LeviLamina": ">=1.0.0 <1.1.0"
+  },
+  "files": {
+    "place": [
+      {
+        "src": "PanelLL/*",
+        "dest": "plugins/PanelLL/"
+      }
+    ]
+  }
+}

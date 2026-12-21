@@ -1,0 +1,3505 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minecraft:player",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "minecraft:add_bad_omen": {
+        "minecraft:spell_effects": {
+          "add_effects": [
+            {
+              "effect": "bad_omen",
+              "duration": 6000,
+              "display_on_screen_animation": true
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": [
+            0.0,
+            0.0
+          ],
+          "looping": false,
+          "time_down_event": {
+            "event": "minecraft:clear_add_bad_omen",
+            "target": "self"
+          }
+        }
+      },
+      "minecraft:clear_bad_omen_spell_effect": {
+        "minecraft:spell_effects": {}
+      },
+      "minecraft:raid_trigger": {
+        "minecraft:raid_trigger": {
+          "triggered_event": {
+            "event": "minecraft:remove_raid_trigger",
+            "target": "self"
+          }
+        },
+        "minecraft:spell_effects": {
+          "remove_effects": "bad_omen"
+        }
+      },
+      "hs:hearts_1": {
+        "minecraft:health": {
+          "value": 2,
+          "max": 2
+        }
+      },
+      "hs:hearts_2": {
+        "minecraft:health": {
+          "value": 4,
+          "max": 4
+        }
+      },
+      "hs:hearts_3": {
+        "minecraft:health": {
+          "value": 6,
+          "max": 6
+        }
+      },
+      "hs:hearts_4": {
+        "minecraft:health": {
+          "value": 8,
+          "max": 8
+        }
+      },
+      "hs:hearts_5": {
+        "minecraft:health": {
+          "value": 10,
+          "max": 10
+        }
+      },
+      "hs:hearts_6": {
+        "minecraft:health": {
+          "value": 12,
+          "max": 12
+        }
+      },
+      "hs:hearts_7": {
+        "minecraft:health": {
+          "value": 14,
+          "max": 14
+        }
+      },
+      "hs:hearts_8": {
+        "minecraft:health": {
+          "value": 16,
+          "max": 16
+        }
+      },
+      "hs:hearts_9": {
+        "minecraft:health": {
+          "value": 18,
+          "max": 18
+        }
+      },
+      "hs:hearts_10": {
+        "minecraft:health": {
+          "value": 20,
+          "max": 20
+        }
+      },
+      "hs:hearts_11": {
+        "minecraft:health": {
+          "value": 22,
+          "max": 22
+        }
+      },
+      "hs:hearts_12": {
+        "minecraft:health": {
+          "value": 24,
+          "max": 24
+        }
+      },
+      "hs:hearts_13": {
+        "minecraft:health": {
+          "value": 26,
+          "max": 26
+        }
+      },
+      "hs:hearts_14": {
+        "minecraft:health": {
+          "value": 28,
+          "max": 28
+        }
+      },
+      "hs:hearts_15": {
+        "minecraft:health": {
+          "value": 30,
+          "max": 30
+        }
+      },
+      "hs:hearts_16": {
+        "minecraft:health": {
+          "value": 32,
+          "max": 32
+        }
+      },
+      "hs:hearts_17": {
+        "minecraft:health": {
+          "value": 34,
+          "max": 34
+        }
+      },
+      "hs:hearts_18": {
+        "minecraft:health": {
+          "value": 36,
+          "max": 36
+        }
+      },
+      "hs:hearts_19": {
+        "minecraft:health": {
+          "value": 38,
+          "max": 38
+        }
+      },
+      "hs:hearts_20": {
+        "minecraft:health": {
+          "value": 40,
+          "max": 40
+        }
+      },
+      "hs:hearts_21": {
+        "minecraft:health": {
+          "value": 42,
+          "max": 42
+        }
+      },
+      "hs:hearts_22": {
+        "minecraft:health": {
+          "value": 44,
+          "max": 44
+        }
+      },
+      "hs:hearts_23": {
+        "minecraft:health": {
+          "value": 46,
+          "max": 46
+        }
+      },
+      "hs:hearts_24": {
+        "minecraft:health": {
+          "value": 48,
+          "max": 48
+        }
+      },
+      "hs:hearts_25": {
+        "minecraft:health": {
+          "value": 50,
+          "max": 50
+        }
+      },
+      "hs:hearts_26": {
+        "minecraft:health": {
+          "value": 52,
+          "max": 52
+        }
+      },
+      "hs:hearts_27": {
+        "minecraft:health": {
+          "value": 54,
+          "max": 54
+        }
+      },
+      "hs:hearts_28": {
+        "minecraft:health": {
+          "value": 56,
+          "max": 56
+        }
+      },
+      "hs:hearts_29": {
+        "minecraft:health": {
+          "value": 58,
+          "max": 58
+        }
+      },
+      "hs:hearts_30": {
+        "minecraft:health": {
+          "value": 60,
+          "max": 60
+        }
+      },
+      "hs:hearts_31": {
+        "minecraft:health": {
+          "value": 62,
+          "max": 62
+        }
+      },
+      "hs:hearts_32": {
+        "minecraft:health": {
+          "value": 64,
+          "max": 64
+        }
+      },
+      "hs:hearts_33": {
+        "minecraft:health": {
+          "value": 66,
+          "max": 66
+        }
+      },
+      "hs:hearts_34": {
+        "minecraft:health": {
+          "value": 68,
+          "max": 68
+        }
+      },
+      "hs:hearts_35": {
+        "minecraft:health": {
+          "value": 70,
+          "max": 70
+        }
+      },
+      "hs:hearts_36": {
+        "minecraft:health": {
+          "value": 72,
+          "max": 72
+        }
+      },
+      "hs:hearts_37": {
+        "minecraft:health": {
+          "value": 74,
+          "max": 74
+        }
+      },
+      "hs:hearts_38": {
+        "minecraft:health": {
+          "value": 76,
+          "max": 76
+        }
+      },
+      "hs:hearts_39": {
+        "minecraft:health": {
+          "value": 78,
+          "max": 78
+        }
+      },
+      "hs:hearts_40": {
+        "minecraft:health": {
+          "value": 80,
+          "max": 80
+        }
+      },
+      "hs:hearts_41": {
+        "minecraft:health": {
+          "value": 82,
+          "max": 82
+        }
+      },
+      "hs:hearts_42": {
+        "minecraft:health": {
+          "value": 84,
+          "max": 84
+        }
+      },
+      "hs:hearts_43": {
+        "minecraft:health": {
+          "value": 86,
+          "max": 86
+        }
+      },
+      "hs:hearts_44": {
+        "minecraft:health": {
+          "value": 88,
+          "max": 88
+        }
+      },
+      "hs:hearts_45": {
+        "minecraft:health": {
+          "value": 90,
+          "max": 90
+        }
+      },
+      "hs:hearts_46": {
+        "minecraft:health": {
+          "value": 92,
+          "max": 92
+        }
+      },
+      "hs:hearts_47": {
+        "minecraft:health": {
+          "value": 94,
+          "max": 94
+        }
+      },
+      "hs:hearts_48": {
+        "minecraft:health": {
+          "value": 96,
+          "max": 96
+        }
+      },
+      "hs:hearts_49": {
+        "minecraft:health": {
+          "value": 98,
+          "max": 98
+        }
+      },
+      "hs:hearts_50": {
+        "minecraft:health": {
+          "value": 100,
+          "max": 100
+        }
+      }
+    },
+    "components": {
+      "minecraft:experience_reward": {
+        "on_death": "Math.Min(query.player_level * 7, 100)"
+      },
+      "minecraft:type_family": {
+        "family": [
+          "player"
+        ]
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:can_climb": {},
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:attack": {
+        "damage": 1
+      },
+      "minecraft:player.saturation": {
+        "value": 20
+      },
+      "minecraft:player.exhaustion": {
+        "value": 0,
+        "max": 4
+      },
+      "minecraft:player.level": {
+        "value": 0,
+        "max": 24791
+      },
+      "minecraft:player.experience": {
+        "value": 0,
+        "max": 1
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": -1,
+        "inhale_time": 3.75,
+        "generates_bubbles": false
+      },
+      "minecraft:nameable": {
+        "always_show": true,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:insomnia": {
+        "days_until_insomnia": 3
+      },
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "family_types": [
+          "parrot_tame"
+        ],
+        "pull_in_entities": true,
+        "seats": [
+          {
+            "position": [
+              0.4,
+              -0.2,
+              -0.1
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              -0.4,
+              -0.2,
+              -0.1
+            ],
+            "min_rider_count": 1,
+            "max_rider_count": 2,
+            "lock_rider_rotation": 0
+          }
+        ]
+      },
+      "minecraft:scaffolding_climber": {},
+      "minecraft:environment_sensor": {
+        "triggers": {
+          "filters": {
+            "all_of": [
+              {
+                "test": "has_mob_effect",
+                "subject": "self",
+                "value": "bad_omen"
+              },
+              {
+                "test": "is_in_village",
+                "subject": "self",
+                "value": true
+              }
+            ]
+          },
+          "event": "minecraft:trigger_raid"
+        }
+      }
+    },
+    "events": {
+      "minecraft:gain_bad_omen": {
+        "add": {
+          "component_groups": [
+            "minecraft:add_bad_omen"
+          ]
+        }
+      },
+      "minecraft:clear_add_bad_omen": {
+        "remove": {
+          "component_groups": [
+            "minecraft:add_bad_omen"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:clear_bad_omen_spell_effect"
+          ]
+        }
+      },
+      "minecraft:trigger_raid": {
+        "add": {
+          "component_groups": [
+            "minecraft:raid_trigger"
+          ]
+        }
+      },
+      "minecraft:remove_raid_trigger": {
+        "remove": {
+          "component_groups": [
+            "minecraft:raid_trigger"
+          ]
+        }
+      },
+      "hs:hearts_1": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_1"
+          ]
+        }
+      },
+      "hs:hearts_2": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_2"
+          ]
+        }
+      },
+      "hs:hearts_3": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_3"
+          ]
+        }
+      },
+      "hs:hearts_4": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_4"
+          ]
+        }
+      },
+      "hs:hearts_5": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_5"
+          ]
+        }
+      },
+      "hs:hearts_6": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_6"
+          ]
+        }
+      },
+      "hs:hearts_7": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_7"
+          ]
+        }
+      },
+      "hs:hearts_8": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_8"
+          ]
+        }
+      },
+      "hs:hearts_9": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_9"
+          ]
+        }
+      },
+      "hs:hearts_10": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_10"
+          ]
+        }
+      },
+      "hs:hearts_11": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_11"
+          ]
+        }
+      },
+      "hs:hearts_12": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_12"
+          ]
+        }
+      },
+      "hs:hearts_13": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_13"
+          ]
+        }
+      },
+      "hs:hearts_14": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_14"
+          ]
+        }
+      },
+      "hs:hearts_15": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_15"
+          ]
+        }
+      },
+      "hs:hearts_16": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_16"
+          ]
+        }
+      },
+      "hs:hearts_17": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_17"
+          ]
+        }
+      },
+      "hs:hearts_18": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_18"
+          ]
+        }
+      },
+      "hs:hearts_19": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_19"
+          ]
+        }
+      },
+      "hs:hearts_20": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_20"
+          ]
+        }
+      },
+      "hs:hearts_21": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_21"
+          ]
+        }
+      },
+      "hs:hearts_22": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_22"
+          ]
+        }
+      },
+      "hs:hearts_23": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_23"
+          ]
+        }
+      },
+      "hs:hearts_24": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_24"
+          ]
+        }
+      },
+      "hs:hearts_25": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_25"
+          ]
+        }
+      },
+      "hs:hearts_26": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_26"
+          ]
+        }
+      },
+      "hs:hearts_27": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_27"
+          ]
+        }
+      },
+      "hs:hearts_28": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_28"
+          ]
+        }
+      },
+      "hs:hearts_29": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_29"
+          ]
+        }
+      },
+      "hs:hearts_30": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_30"
+          ]
+        }
+      },
+      "hs:hearts_31": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_31"
+          ]
+        }
+      },
+      "hs:hearts_32": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_32"
+          ]
+        }
+      },
+      "hs:hearts_33": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_33"
+          ]
+        }
+      },
+      "hs:hearts_34": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_34"
+          ]
+        }
+      },
+      "hs:hearts_35": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_35"
+          ]
+        }
+      },
+      "hs:hearts_36": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_36"
+          ]
+        }
+      },
+      "hs:hearts_37": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_37"
+          ]
+        }
+      },
+      "hs:hearts_38": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_38"
+          ]
+        }
+      },
+      "hs:hearts_39": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_39"
+          ]
+        }
+      },
+      "hs:hearts_40": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_40"
+          ]
+        }
+      },
+      "hs:hearts_41": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_41"
+          ]
+        }
+      },
+      "hs:hearts_42": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_42"
+          ]
+        }
+      },
+      "hs:hearts_43": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_43"
+          ]
+        }
+      },
+      "hs:hearts_44": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_44"
+          ]
+        }
+      },
+      "hs:hearts_45": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_45"
+          ]
+        }
+      },
+      "hs:hearts_46": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_46"
+          ]
+        }
+      },
+      "hs:hearts_47": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_48",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_47"
+          ]
+        }
+      },
+      "hs:hearts_48": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_49",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_48"
+          ]
+        }
+      },
+      "hs:hearts_49": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_50"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_49"
+          ]
+        }
+      },
+      "hs:hearts_50": {
+        "remove": {
+          "component_groups": [
+            "hs:hearts_1",
+            "hs:hearts_2",
+            "hs:hearts_3",
+            "hs:hearts_4",
+            "hs:hearts_5",
+            "hs:hearts_6",
+            "hs:hearts_7",
+            "hs:hearts_8",
+            "hs:hearts_9",
+            "hs:hearts_10",
+            "hs:hearts_11",
+            "hs:hearts_12",
+            "hs:hearts_13",
+            "hs:hearts_14",
+            "hs:hearts_15",
+            "hs:hearts_16",
+            "hs:hearts_17",
+            "hs:hearts_18",
+            "hs:hearts_19",
+            "hs:hearts_20",
+            "hs:hearts_21",
+            "hs:hearts_22",
+            "hs:hearts_23",
+            "hs:hearts_24",
+            "hs:hearts_25",
+            "hs:hearts_26",
+            "hs:hearts_27",
+            "hs:hearts_28",
+            "hs:hearts_29",
+            "hs:hearts_30",
+            "hs:hearts_31",
+            "hs:hearts_32",
+            "hs:hearts_33",
+            "hs:hearts_34",
+            "hs:hearts_35",
+            "hs:hearts_36",
+            "hs:hearts_37",
+            "hs:hearts_38",
+            "hs:hearts_39",
+            "hs:hearts_40",
+            "hs:hearts_41",
+            "hs:hearts_42",
+            "hs:hearts_43",
+            "hs:hearts_44",
+            "hs:hearts_45",
+            "hs:hearts_46",
+            "hs:hearts_47",
+            "hs:hearts_48",
+            "hs:hearts_49"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "hs:hearts_50"
+          ]
+        }
+      }
+    }
+  }
+}
