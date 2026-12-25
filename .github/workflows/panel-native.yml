@@ -19,6 +19,8 @@ jobs:
         working-directory: PanelLevi
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare immutable historical SDK recipes
+        run: ./scripts/Initialize-Sdk.ps1
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: '3.1.3'

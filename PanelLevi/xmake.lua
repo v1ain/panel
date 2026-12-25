@@ -2,7 +2,7 @@ add_rules("mode.debug", "mode.release")
 
 -- Freeze the SDK recipe from the 1.0.1 release. Current recipes export newer
 -- EnTT layout defines (SPARSE_PAGE=4096 instead of this SDK's 2048).
-add_repositories("liteldev-repo https://github.com/LiteLDev/xmake-repo.git 06d811f2e624150c9dd27f4adfbe8305889088a6")
+add_repositories("liteldev-repo " .. path.join(os.scriptdir(), ".sdk", "xmake-repo"))
 
 add_requires("levilamina 1.0.1", {configs = {target_type = "server"}})
 add_requires("levibuildscript 0.3.0")

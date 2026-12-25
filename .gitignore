@@ -1,5 +1,10 @@
 build/
 .xmake/
+.sdk/
+bin/
+smoke-evidence/
+dependency-logs/
+*.log
 *.obj
 *.pdb
 *.dll

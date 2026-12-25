@@ -9,7 +9,8 @@ if (-not (Get-Command xmake -ErrorAction SilentlyContinue)) { throw 'Install xma
 $project = Split-Path $PSScriptRoot -Parent
 Push-Location $project
 try {
-    xmake f -y -p windows -a x64 -m release 2>&1 | Tee-Object configure.log
+    & "$PSScriptRoot/Initialize-Sdk.ps1"
+    xmake f -vD -y -p windows -a x64 -m release 2>&1 | Tee-Object configure.log
     if ($LASTEXITCODE) { throw "xmake configure failed ($LASTEXITCODE). See configure.log and the xmake package install logs." }
     if ($ConfigureOnly) { return }
     xmake -vD -j 4 2>&1 | Tee-Object build.log
