@@ -3,5 +3,5 @@
   "entry": "PanelLL.dll",
   "version": "1.0.0",
   "type": "native",
-  "description": "Full LeviLamina C++20 port of the Panel behavior pack (by vlain) for MCBE BDS 1.21.51"
+  "description": "Panel behavior pack native port foundation (by vlain), LeviLamina 1.0.1 / BDS 1.21.50.10"
 }

@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "info": {
     "name": "PanelLL",
-    "description": "Server administration panel mod ported from PanelBP to LeviLamina 1.0.1 (MCBE 1.21.51)",
+    "description": "PanelBP native port foundation for LeviLamina 1.0.1 (BDS 1.21.50.10)",
     "tags": ["platform:levilamina", "type:mod", "admin"]
   },
   "asset_url": "",
   "prerequisites": {
-    "github.com/LiteLDev/LeviLamina": ">=1.0.0 <1.1.0"
+    "github.com/LiteLDev/LeviLamina": "1.0.1"
   },
   "files": {
     "place": [

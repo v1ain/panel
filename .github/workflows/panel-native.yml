@@ -36,6 +36,8 @@ jobs:
         run: |
           xmake -vD -j 4 2>&1 | Tee-Object build.log
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Load PanelLL in matching real BDS and exercise Lua
+        run: ./scripts/Smoke-Windows.ps1
       - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -45,4 +47,6 @@ jobs:
             PanelLevi/*.log
             PanelLevi/build/**/*.dll
             PanelLevi/build/**/*.pdb
+            PanelLevi/bin/PanelLL/**
+            PanelLevi/smoke-evidence/**
           if-no-files-found: warn
