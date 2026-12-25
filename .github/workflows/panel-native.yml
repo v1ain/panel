@@ -30,7 +30,7 @@ jobs:
           arch: x64
       - name: Configure exact LeviLamina SDK
         run: |
-          xmake f -y -p windows -a x64 -m release 2>&1 | Tee-Object configure.log
+          xmake f -vD -y -p windows -a x64 -m release 2>&1 | Tee-Object configure.log
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Compile all native modules including Lua
         run: |
@@ -38,6 +38,19 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Load PanelLL in matching real BDS and exercise Lua
         run: ./scripts/Smoke-Windows.ps1
+      - name: Collect dependency diagnostics
+        if: always()
+        run: |
+          $root = "$env:LOCALAPPDATA/.xmake/cache/packages"
+          if (Test-Path $root) {
+            Get-ChildItem $root -Filter install.txt -Recurse | ForEach-Object {
+              $relative = [IO.Path]::GetRelativePath($root, $_.FullName)
+              $out = Join-Path 'dependency-logs' $relative
+              New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
+              Copy-Item $_.FullName $out
+              Get-Content $_.FullName -Tail 120
+            }
+          }
       - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -49,4 +62,5 @@ jobs:
             PanelLevi/build/**/*.pdb
             PanelLevi/bin/PanelLL/**
             PanelLevi/smoke-evidence/**
+            PanelLevi/dependency-logs/**
           if-no-files-found: warn
