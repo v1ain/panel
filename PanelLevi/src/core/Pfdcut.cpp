@@ -139,7 +139,8 @@ TemplateRoll rollTemplate(std::vector<ItemStack> const& slots, ItemRandom random
         if (draw(random) * 100 >= pair.chance) continue;
         int const lo = std::min<int>(a->mCount, b->mCount), hi = std::max<int>(a->mCount, b->mCount);
         int left = lo + static_cast<int>(std::floor(draw(random) * (hi - lo + 1)));
-        int const max = std::max(1, static_cast<int>(a->getMaxStackSize()));
+        int const maximum = a->getMaxStackSize();
+        int const max = std::max(1, maximum ? maximum : 64);
         while (left > 0) {
             int const count = std::min(max, left);
             auto stack = a->clone(); // Preserves every native component and dynamic property.

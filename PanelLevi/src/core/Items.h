@@ -14,6 +14,7 @@ namespace panel::core {
 // Run native item operations on the server thread, after the world's registry exists.
 algo::EnchantsResult parseEnchants(std::string_view text);
 Enchant const* enchType(std::string_view id);
+// Owning enchant-data snapshot; mutate the original stack through applyEnchants.
 std::optional<ItemEnchants> enchComp(ItemStack const& stack);
 int maxOf(Enchant const* type, int level);
 std::vector<std::string> applyEnchants(ItemStack& stack, nlohmann::json const& cfg);
