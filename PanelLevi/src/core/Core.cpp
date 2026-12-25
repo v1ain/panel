@@ -1,4 +1,7 @@
 #include "core/Core.h"
+#include "core/RuntimeState.h"
+#include "core/ScriptEvents.h"
+#include "core/Algorithms.h"
 
 #include "mc/deps/core/utility/MCRESULT.h"
 #include "mc/server/ServerLevel.h"
@@ -13,6 +16,9 @@
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/MinecraftCommands.h"
 #include "mc/server/commands/ServerCommandOrigin.h"
+#include "mc/server/commands/PlayerCommandOrigin.h"
+#include "mc/network/packet/SetTitlePacket.h"
+#include "mc/world/level/dimension/Dimension.h"
 #include "mc/world/Minecraft.h"
 #include "mc/world/level/Level.h"
 #include "mc/world/level/dimension/VanillaDimensions.h"
@@ -21,7 +27,8 @@
 #include <atomic>
 #include <cctype>
 #include <cmath>
-#include <regex>
+#include <exception>
+#include <limits>
 #include <sstream>
 
 namespace panel::core {
@@ -31,15 +38,10 @@ namespace {
 std::unique_ptr<ll::data::KeyValueDB> gDb;
 std::atomic<uint64_t>                 gTick{0};
 std::atomic<bool>                     gRunning{false};
+std::atomic<uint64_t>                 gGeneration{0};
+runtime::PriorityBars                gBars;
+runtime::TickQueue                   gTasks;
 std::function<bool(Player const&)>    gAdminChecker;
-
-struct BarEntry {
-    std::string text;
-    int         prio     = 1;
-    int         ttlTicks = DEFAULT_BAR_TTL;
-};
-
-std::unordered_map<std::string, std::unordered_map<std::string, BarEntry>> gBars;
 
 } // namespace
 
@@ -71,15 +73,7 @@ std::string dimMcId(std::string_view key) {
 }
 
 double num(std::string_view s, double fallback, double lo, double hi) {
-    auto t = trim(s);
-    if (t.empty()) return fallback;
-    try {
-        double v = std::stod(t);
-        if (!std::isfinite(v)) return fallback;
-        return std::clamp(v, lo, hi);
-    } catch (...) {
-        return fallback;
-    }
+    return std::clamp(algo::num(s, fallback), lo, hi);
 }
 
 int toInt(std::string_view s, int fallback, int lo, int hi) {
@@ -87,11 +81,7 @@ int toInt(std::string_view s, int fallback, int lo, int hi) {
 }
 
 std::string trim(std::string_view s) {
-    size_t start = 0;
-    while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start]))) ++start;
-    size_t end = s.size();
-    while (end > start && std::isspace(static_cast<unsigned char>(s[end - 1]))) --end;
-    return std::string(s.substr(start, end - start));
+    return algo::trim(s);
 }
 
 std::string toLower(std::string_view s) {
@@ -148,43 +138,11 @@ std::string prettyId(std::string_view id) {
 }
 
 std::string fillText(std::string text, std::unordered_map<std::string, std::string> const& vars) {
-    for (auto const& [k, v] : vars) {
-        std::string needle = "{" + k + "}";
-        size_t      pos    = 0;
-        while ((pos = text.find(needle, pos)) != std::string::npos) {
-            text.replace(pos, needle.size(), v);
-            pos += v.size();
-        }
-    }
-    return text;
+    return algo::fillText(text, vars);
 }
 
 bool idMatcher(std::string_view pattern, std::string_view id) {
-    auto p = toLower(trim(pattern));
-    auto t = toLower(trim(id));
-    if (p.empty()) return false;
-    if (p == "*") return true;
-    if (p.find(':') == std::string::npos && t.rfind("minecraft:", 0) == 0) {
-        p = "minecraft:" + p;
-    }
-    if (p.find('*') != std::string::npos) {
-        std::string rx;
-        for (char c : p) {
-            if (c == '*') rx += ".*";
-            else if (std::string(".+?^$()[]{}|\\").find(c) != std::string::npos) {
-                rx += '\\';
-                rx += c;
-            } else {
-                rx += c;
-            }
-        }
-        try {
-            return std::regex_match(t, std::regex(rx));
-        } catch (...) {
-            return false;
-        }
-    }
-    return t == p;
+    return algo::idMatcher(pattern, id);
 }
 
 int64_t parseDurationMs(std::string_view str) {
@@ -228,20 +186,13 @@ int64_t parseDurationMs(std::string_view str) {
 }
 
 int64_t parseDurationTicks(std::string_view str) {
-    return parseDurationMs(str) / 50;
+    auto ticks = algo::parseDuration(str);
+    if (!ticks || !std::isfinite(*ticks) || *ticks >= static_cast<double>(INT64_MAX)) return -1;
+    return static_cast<int64_t>(*ticks);
 }
 
 std::string formatTicks(int64_t ticks) {
-    if (ticks < 0) ticks = 0;
-    int64_t totalSec = ticks / 20;
-    int64_t h        = totalSec / 3600;
-    int64_t m        = (totalSec % 3600) / 60;
-    int64_t s        = totalSec % 60;
-    std::ostringstream oss;
-    if (h > 0) oss << h << "h ";
-    if (m > 0 || h > 0) oss << m << "m ";
-    oss << s << "s";
-    return oss.str();
+    return algo::formatTicks(static_cast<double>(ticks));
 }
 
 std::string formatDurationMs(int64_t ms) {
@@ -267,6 +218,37 @@ int64_t nowMs() {
 uint64_t currentTick() { return gTick.load(); }
 void     advanceTick() { gTick.fetch_add(1); }
 
+void runAfter(uint64_t ticks, std::function<void()> callback) {
+    gTasks.after(currentTick(), ticks, [callback = std::move(callback)] {
+        try { if (callback) callback(); }
+        catch (std::exception const& error) {
+            if (auto self = ll::mod::NativeMod::current()) self->getLogger().error("Core timer: {}", error.what());
+        } catch (...) {
+            if (auto self = ll::mod::NativeMod::current()) self->getLogger().error("Core timer failed with a non-standard exception.");
+        }
+    });
+}
+
+ll::coro::CoroTask<> sleep(int64_t ticks) {
+    co_await ll::chrono::ticks{std::max<int64_t>(1, ticks)};
+}
+
+void forgetPlayer(std::string const& uuid) { gBars.forget(uuid); }
+
+StackRefResult<Dimension> getDim(std::string_view key) {
+    auto value = algo::dimKeyOf(std::string(key));
+    if (value != "overworld" && value != "nether" && value != "the_end" && value != "end") return {};
+    auto level = ll::service::getLevel();
+    if (!level) return {};
+    return level->getDimension(DimensionType{dimIdOf(value)}).lock();
+}
+
+std::vector<std::string> list(std::string_view text) { return algo::list(text); }
+std::optional<double> parseDuration(std::string_view text) { return algo::parseDuration(text); }
+std::string dimKeyOf(std::string_view id) { return algo::dimKeyOf(id); }
+std::function<bool(std::string_view)> idMatcher(std::string_view patterns) { return algo::idMatcher(patterns); }
+
+
 Box makeBox(double ax, double ay, double az, double bx, double by, double bz) {
     return Box{
         std::min(ax, bx),
@@ -279,29 +261,14 @@ Box makeBox(double ax, double ay, double az, double bx, double by, double bz) {
 }
 
 std::optional<Box> parseBox(std::string_view text, bool allowFlat) {
-    std::string cleaned(text);
-    std::replace(cleaned.begin(), cleaned.end(), ',', ' ');
-    auto parts = splitWords(cleaned);
-    if (parts.size() < 6) return std::nullopt;
-    try {
-        double ax = std::stod(parts[0]);
-        double ay = std::stod(parts[1]);
-        double az = std::stod(parts[2]);
-        double bx = std::stod(parts[3]);
-        double by = std::stod(parts[4]);
-        double bz = std::stod(parts[5]);
-        if (allowFlat && ay == by) by += 1.0;
-        return makeBox(ax, ay, az, bx, by, bz);
-    } catch (...) {
-        return std::nullopt;
-    }
+    auto parsed = algo::parseBox(text, allowFlat);
+    if (!parsed.box) return std::nullopt;
+    auto const& b = *parsed.box;
+    return Box{b.x1, b.y1, b.z1, b.x2, b.y2, b.z2};
 }
 
 std::string boxText(Box const& b) {
-    std::ostringstream oss;
-    oss << std::llround(b.minX) << "," << std::llround(b.minY) << "," << std::llround(b.minZ)
-        << " " << std::llround(b.maxX) << "," << std::llround(b.maxY) << "," << std::llround(b.maxZ);
-    return oss.str();
+    return algo::boxText({b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ});
 }
 
 double boxVolume(Box const& b) {
@@ -312,51 +279,31 @@ bool inBox(Box const& b, double x, double y, double z) {
     return x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY && z >= b.minZ && z <= b.maxZ;
 }
 
-bool boxInside(Box const& outer, Box const& inner) {
+bool boxInside(Box const& inner, Box const& outer) {
     return inner.minX >= outer.minX && inner.maxX <= outer.maxX &&
            inner.minY >= outer.minY && inner.maxY <= outer.maxY &&
            inner.minZ >= outer.minZ && inner.maxZ <= outer.maxZ;
 }
 
 double boxDistance(Box const& b, double x, double y, double z) {
-    double dx = std::max({b.minX - x, 0.0, x - b.maxX});
-    double dy = std::max({b.minY - y, 0.0, y - b.maxY});
-    double dz = std::max({b.minZ - z, 0.0, z - b.maxZ});
-    return std::sqrt(dx * dx + dy * dy + dz * dz);
+    return algo::boxDistance({b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ}, x, y, z);
 }
 
 // ---- ActionBar priority queue ----
 void setBar(std::string const& playerUuid, std::string const& key, std::string const& text, int prio, int ttlTicks) {
-    gBars[playerUuid][key] = BarEntry{text, prio, ttlTicks};
+    gBars.set(playerUuid, key, text, prio, ttlTicks, currentTick());
 }
 
 void clearBar(std::string const& playerUuid, std::string const& key) {
-    auto pit = gBars.find(playerUuid);
-    if (pit == gBars.end()) return;
-    pit->second.erase(key);
-    if (pit->second.empty()) gBars.erase(pit);
+    gBars.clear(playerUuid, key);
 }
 
 void flushActionBars() {
-    for (auto pit = gBars.begin(); pit != gBars.end();) {
-        BarEntry const* best = nullptr;
-        for (auto kit = pit->second.begin(); kit != pit->second.end();) {
-            kit->second.ttlTicks -= 1;
-            if (kit->second.ttlTicks <= 0) {
-                kit = pit->second.erase(kit);
-                continue;
-            }
-            if (!best || kit->second.prio > best->prio) best = &kit->second;
-            ++kit;
-        }
-        if (best) {
-            if (auto* p = findOnlinePlayer(pit->first)) {
-                sendActionBar(*p, best->text);
-            }
-        }
-        if (pit->second.empty()) pit = gBars.erase(pit);
-        else ++pit;
-    }
+    gBars.flush(currentTick(),
+        [](auto const& uuid) { return findOnlinePlayer(uuid) != nullptr; },
+        [](auto const& uuid, auto const& message) {
+            if (auto* player = findOnlinePlayer(uuid)) sendActionBar(*player, message);
+        });
 }
 
 // ---- KeyValueDB ----
@@ -423,23 +370,31 @@ std::vector<std::pair<std::string, nlohmann::json>> dbScanPrefixJson(std::string
 // ---- Command / Player / World helpers ----
 bool runConsoleCommand(std::string const& cmd) {
     auto level = ll::service::getLevel();
-    auto mc    = ll::service::getMinecraft();
+    auto mc = ll::service::getMinecraft();
     if (!level || !mc) return false;
-    std::string clean = cmd;
-    if (!clean.empty() && clean[0] == '/') clean.erase(clean.begin());
+    auto clean = trim(cmd);
+    while (!clean.empty() && clean.front() == '/') clean.erase(clean.begin());
     if (clean.empty()) return false;
-    ServerCommandOrigin origin("Server", static_cast<ServerLevel&>(*level), CommandPermissionLevel::Owner, 0);
-    CommandContext      ctx(clean, std::make_unique<ServerCommandOrigin>(origin), 4);
-    mc->getCommands().executeCommand(ctx, true);
-    return true;
+    auto origin = std::make_unique<ServerCommandOrigin>(
+        "PanelLL", static_cast<ServerLevel&>(*level), CommandPermissionLevel::Owner, DimensionType{0});
+    CommandContext context(clean, std::move(origin), 4);
+    return mc->getCommands().executeCommand(context, true).isSuccess();
 }
 
 bool runPlayerCommand(Player& player, std::string const& cmd, bool asServer) {
-    if (asServer) return runConsoleCommand(cmd);
-    std::string clean = cmd;
-    if (!clean.empty() && clean[0] == '/') clean.erase(clean.begin());
+    auto clean = trim(cmd);
+    while (!clean.empty() && clean.front() == '/') clean.erase(clean.begin());
     if (clean.empty()) return false;
-    return runConsoleCommand("execute as \"" + player.getRealName() + "\" at @s run " + clean);
+    // PanelBP's asServer uses dimension.runCommand(execute as player at @s ...),
+    // not a bare console command: @s, position and dimension must survive.
+    if (asServer) {
+        return runConsoleCommand("execute as @a[name=" + nlohmann::json(player.getRealName()).dump()
+            + "] at @s run " + clean);
+    }
+    auto mc = ll::service::getMinecraft();
+    if (!mc) return false;
+    CommandContext context(clean, std::make_unique<PlayerCommandOrigin>(player), 4);
+    return mc->getCommands().executeCommand(context, true).isSuccess();
 }
 
 void sendChat(Player& player, std::string const& msg) {
@@ -447,7 +402,7 @@ void sendChat(Player& player, std::string const& msg) {
 }
 
 void sendActionBar(Player& player, std::string const& msg) {
-    runConsoleCommand("titleraw \"" + player.getRealName() + "\" actionbar {\"rawtext\":[{\"text\":" + nlohmann::json(msg).dump() + "}]}");
+    SetTitlePacket(SetTitlePacket::TitleType::Actionbar, msg, std::nullopt).sendTo(player);
 }
 
 void broadcast(std::string const& msg) {
@@ -522,11 +477,16 @@ bool isAdmin(Player const& player) {
 
 void startCoreTicker() {
     if (gRunning.exchange(true)) return;
-    ll::coro::keepThis([]() -> ll::coro::CoroTask<> {
-        while (gRunning.load()) {
-            advanceTick();
-            flushActionBars();
+    auto generation = ++gGeneration;
+    initScriptEvents();
+    ll::coro::keepThis([generation]() -> ll::coro::CoroTask<> {
+        while (gRunning.load() && generation == gGeneration.load()) {
+            // runTimeout(0) still waits at least one game tick.
             co_await ll::chrono::ticks{1};
+            if (!gRunning.load() || generation != gGeneration.load()) break;
+            advanceTick();
+            gTasks.run(currentTick());
+            if (currentTick() % 2 == 0) flushActionBars();
         }
         co_return;
     }).launch(ll::thread::ServerThreadExecutor::getDefault());
@@ -534,6 +494,10 @@ void startCoreTicker() {
 
 void stopCoreTicker() {
     gRunning.store(false);
+    ++gGeneration;
+    gTasks.clear();
+    gBars.reset();
+    shutdownScriptEvents();
 }
 
 } // namespace panel::core

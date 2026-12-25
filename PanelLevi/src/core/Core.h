@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ll/api/data/KeyValueDB.h"
+#include "ll/api/coro/CoroTask.h"
+#include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/world/actor/player/Player.h"
 
 #include <nlohmann/json.hpp>
@@ -18,6 +20,8 @@
 #include <utility>
 #include <vector>
 
+class Dimension;
+
 namespace panel::core {
 
 // ---- Dimension constants ----
@@ -25,6 +29,9 @@ inline constexpr const char* DIM_KEYS[]   = {"overworld", "nether", "the_end"};
 inline constexpr const char* DIM_LABELS[] = {"Overworld", "Nether", "The End"};
 
 std::string dimKeyOf(int dimId);
+std::string dimKeyOf(std::string_view id);
+// Hold this lock while using a dimension. Unknown keys return an empty result.
+StackRefResult<Dimension> getDim(std::string_view key);
 int         dimIdOf(std::string_view key);
 std::string dimLabelOf(std::string_view key);
 std::string dimMcId(std::string_view key);
@@ -35,11 +42,15 @@ int                      toInt(std::string_view s, int fallback, int lo = -21474
 std::string              trim(std::string_view s);
 std::string              toLower(std::string_view s);
 std::vector<std::string> splitList(std::string_view s, char delim = ',');
+std::vector<std::string> list(std::string_view s);
 std::vector<std::string> splitWords(std::string_view s);
 std::string              join(std::vector<std::string> const& items, std::string_view sep);
 std::string              prettyId(std::string_view id);
 std::string              fillText(std::string text, std::unordered_map<std::string, std::string> const& vars);
 bool                     idMatcher(std::string_view pattern, std::string_view id);
+std::function<bool(std::string_view)> idMatcher(std::string_view patterns);
+// Exact core.js parser: nullopt means invalid; zero is a valid duration.
+std::optional<double>    parseDuration(std::string_view str);
 int64_t                  parseDurationTicks(std::string_view str);
 int64_t                  parseDurationMs(std::string_view str);
 std::string              formatTicks(int64_t ticks);
@@ -47,6 +58,10 @@ std::string              formatDurationMs(int64_t ms);
 int64_t                  nowMs();
 uint64_t                 currentTick();
 void                     advanceTick();
+// Server-thread only. Callbacks are discarded on core shutdown.
+void                     runAfter(uint64_t ticks, std::function<void()> callback);
+ll::coro::CoroTask<>      sleep(int64_t ticks);
+void                     forgetPlayer(std::string const& uuid);
 
 // ---- Geometry (AABB Box) ----
 struct Box {
@@ -59,7 +74,8 @@ std::optional<Box> parseBox(std::string_view text, bool allowFlat = false);
 std::string        boxText(Box const& b);
 double             boxVolume(Box const& b);
 bool               inBox(Box const& b, double x, double y, double z);
-bool               boxInside(Box const& outer, Box const& inner);
+// JS order: inner first, outer second (there were no legacy native callers).
+bool               boxInside(Box const& inner, Box const& outer);
 double             boxDistance(Box const& b, double x, double y, double z);
 
 // ---- ActionBar priority queue ----
