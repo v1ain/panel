@@ -1,0 +1,42 @@
+name: PanelLL native build and BDS smoke
+
+on:
+  push:
+    branches: [main, 'feat/full-port*']
+    paths: ['PanelLevi/**', '.github/workflows/panel-native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: PanelLevi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: '2.9.9'
+      - name: Configure exact LeviLamina SDK
+        run: |
+          xmake f -y -p windows -a x64 -m release 2>&1 | Tee-Object configure.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Compile all native modules including Lua
+        run: |
+          xmake -vD -j 4 2>&1 | Tee-Object build.log
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PanelLL-native-${{ github.sha }}
+          path: |
+            PanelLevi/*.log
+            PanelLevi/build/**/*.dll
+            PanelLevi/build/**/*.pdb
+          if-no-files-found: warn
