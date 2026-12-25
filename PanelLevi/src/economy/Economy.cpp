@@ -6,6 +6,7 @@
 
 #include "ll/api/form/CustomForm.h"
 #include "ll/api/form/SimpleForm.h"
+#include "mc/world/Container.h"
 #include "mc/world/item/ItemStack.h"
 
 #include <unordered_map>

@@ -27,6 +27,7 @@ target("PanelLL")
         "LL_EXPORT",
         "UNICODE",
         "_UNICODE",
+        "_HAS_CXX23=1",
         "NOMINMAX"
     )
 

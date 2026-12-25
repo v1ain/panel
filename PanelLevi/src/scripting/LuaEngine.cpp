@@ -107,7 +107,7 @@ void LuaEngine::registerBindings() {
             EnchantUtils::applyEnchant(stack, static_cast<Enchant::Type>(enchantId), level, true);
         }
         player->add(stack);
-        player->refreshInventory();
+        player->sendInventory(true);
     });
 
     mLua.set_function("onBlockBreak", [this](sol::protected_function fn) {

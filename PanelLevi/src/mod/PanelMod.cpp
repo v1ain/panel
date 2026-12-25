@@ -277,6 +277,7 @@ bool PanelMod::load() {
     auto dbPath = dataDir / "panel_db";
     core::initDatabase(dbPath);
     getSelf().getLogger().info("PanelLL loaded (database at {}).", dbPath.string());
+    getSelf().getLogger().info("PANELLL_NATIVE_LOAD_OK");
     return true;
 }
 
@@ -295,7 +296,8 @@ bool PanelMod::enable() {
     worldsys::init();
     admin::init();
 
-    getSelf().getLogger().info("PanelLL enabled and all subsystems started for BDS 1.21.51.");
+    getSelf().getLogger().info("PanelLL enabled and all subsystems started for BDS 1.21.50.10.");
+    getSelf().getLogger().info("PANELLL_NATIVE_ENABLE_OK");
     return true;
 }
 
@@ -311,6 +313,7 @@ bool PanelMod::disable() {
     core::stopCoreTicker();
     core::closeDatabase();
     getSelf().getLogger().info("PanelLL disabled.");
+    getSelf().getLogger().info("PANELLL_NATIVE_DISABLE_OK");
     return true;
 }
 
