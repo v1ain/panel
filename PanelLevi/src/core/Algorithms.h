@@ -10,6 +10,8 @@
 
 // Portable equivalents of PanelBP/scripts/core.js and events.js::parseLoot.
 // Text inputs are strings (the caller owns JavaScript-like object coercion).
+// Identifier/keyword case-folding is ASCII (Minecraft's identifier grammar);
+// UTF-8 display text is preserved and trim recognizes ECMAScript whitespace.
 // Numeric results deliberately use doubles where JS uses Number: no narrowing
 // or coordinate bounds are imposed here. Check finite/range before BDS casts.
 namespace panel::core::algo {

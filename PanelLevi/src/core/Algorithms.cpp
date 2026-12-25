@@ -4,12 +4,17 @@
 #include <charconv>
 #include <cmath>
 #include <limits>
-#include <regex>
 
 namespace panel::core::algo {
 namespace {
 
 bool digit(char c) { return c >= '0' && c <= '9'; }
+bool allDigits(std::string_view s) {
+    return !s.empty() && std::all_of(s.begin(), s.end(), digit);
+}
+bool nameChar(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || digit(c) || c == '_';
+}
 
 // JavaScript trim() whitespace, encoded as UTF-8. U+0085/U+180E are NOT
 // ECMAScript whitespace. Keep user-visible UTF-8 bytes otherwise untouched.
@@ -77,12 +82,13 @@ double decimal(std::string_view token) {
         // of the parsed Number or a locale-dependent strtod fallback.
         auto e = token.find_first_of("eE");
         auto mantissa = token.substr(0, e);
-        int exponent = 0;
+        long double exponent = 0;
+        long double exponentLimit = static_cast<long double>(token.size()) + 10000;
         if (e != std::string_view::npos) {
             auto exp = token.substr(e + 1);
             bool negExp = !exp.empty() && exp.front() == '-';
             if (!exp.empty() && (exp.front() == '+' || exp.front() == '-')) exp.remove_prefix(1);
-            for (char c : exp) exponent = std::min(100000, exponent * 10 + c - '0');
+            for (char c : exp) exponent = std::min(exponentLimit, exponent * 10 + c - '0');
             if (negExp) exponent = -exponent;
         }
         auto dot = mantissa.find('.');
@@ -102,14 +108,28 @@ double decimal(std::string_view token) {
 }
 
 double parseFloat(std::string_view text) {
-    static const std::regex prefix(R"(^[+-]?(?:Infinity|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?))");
     std::string s = trim(text);
-    std::smatch m;
-    if (!std::regex_search(s, m, prefix)) return std::numeric_limits<double>::quiet_NaN();
-    auto token = m.str();
-    if (token.find("Infinity") != std::string::npos)
-        return token.front() == '-' ? -std::numeric_limits<double>::infinity() : std::numeric_limits<double>::infinity();
-    return decimal(token);
+    std::size_t i = 0;
+    if (i < s.size() && (s[i] == '+' || s[i] == '-')) ++i;
+    if (std::string_view(s).substr(i).starts_with("Infinity"))
+        return s.front() == '-' ? -std::numeric_limits<double>::infinity() : std::numeric_limits<double>::infinity();
+    std::size_t start = i;
+    while (i < s.size() && digit(s[i])) ++i;
+    bool hasDigits = i > start;
+    if (i < s.size() && s[i] == '.') {
+        start = ++i;
+        while (i < s.size() && digit(s[i])) ++i;
+        hasDigits = hasDigits || i > start;
+    }
+    if (!hasDigits) return std::numeric_limits<double>::quiet_NaN();
+    if (i < s.size() && (s[i] == 'e' || s[i] == 'E')) {
+        auto before = i++;
+        if (i < s.size() && (s[i] == '+' || s[i] == '-')) ++i;
+        start = i;
+        while (i < s.size() && digit(s[i])) ++i;
+        if (i == start) i = before;
+    }
+    return decimal(std::string_view(s).substr(0, i));
 }
 
 double number(std::string_view text) {
@@ -134,9 +154,25 @@ double number(std::string_view text) {
             return n;
         }
     }
-    static const std::regex full(R"(^[+-]?(?:Infinity|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$)");
-    if (!std::regex_match(s, full)) return std::numeric_limits<double>::quiet_NaN();
-    return parseFloat(s);
+    std::size_t i = 0;
+    if (s[i] == '+' || s[i] == '-') ++i;
+    std::size_t start = i;
+    while (i < s.size() && digit(s[i])) ++i;
+    bool hasDigits = i > start;
+    if (i < s.size() && s[i] == '.') {
+        start = ++i;
+        while (i < s.size() && digit(s[i])) ++i;
+        hasDigits = hasDigits || i > start;
+    }
+    if (!hasDigits) return std::numeric_limits<double>::quiet_NaN();
+    if (i < s.size() && (s[i] == 'e' || s[i] == 'E')) {
+        ++i;
+        if (i < s.size() && (s[i] == '+' || s[i] == '-')) ++i;
+        start = i;
+        while (i < s.size() && digit(s[i])) ++i;
+        if (i == start) return std::numeric_limits<double>::quiet_NaN();
+    }
+    return i == s.size() ? decimal(s) : std::numeric_limits<double>::quiet_NaN();
 }
 
 std::string numberText(double value) {
@@ -144,7 +180,7 @@ std::string numberText(double value) {
     if (std::isinf(value)) return value < 0 ? "-Infinity" : "Infinity";
     if (value == 0) return "0"; // JS String(-0).
     char buffer[128];
-    auto r = std::to_chars(buffer, buffer + sizeof(buffer), value);
+    auto r = std::to_chars(buffer, buffer + sizeof(buffer), value, std::chars_format::general);
     std::string s(buffer, r.ptr);
     auto e = s.find('e');
     if (e == std::string::npos) return s;
@@ -167,10 +203,18 @@ std::string numberText(double value) {
 }
 
 std::vector<double> coordinates(std::string const& text) {
-    static const std::regex re(R"(-?[0-9]+(?:\.[0-9]+)?)");
     std::vector<double> out;
-    for (std::sregex_iterator i(text.begin(), text.end(), re), end; i != end; ++i)
-        out.push_back(std::floor(decimal(i->str())));
+    for (std::size_t i = 0; i < text.size();) {
+        auto start = i;
+        if (text[i] == '-' && i + 1 < text.size() && digit(text[i + 1])) ++i;
+        else if (!digit(text[i])) { ++i; continue; }
+        while (i < text.size() && digit(text[i])) ++i;
+        if (i + 1 < text.size() && text[i] == '.' && digit(text[i + 1])) {
+            ++i;
+            while (i < text.size() && digit(text[i])) ++i;
+        }
+        out.push_back(std::floor(decimal(std::string_view(text).substr(start, i - start))));
+    }
     return out;
 }
 
@@ -230,8 +274,16 @@ std::string dimKeyOf(std::string_view id) { return stripMinecraft(std::string(id
 
 Box makeBox(double a, double b, double c, double d, double e, double f) {
     // std::min/max differ from Math.min/max when one argument is NaN.
-    auto min = [](double x, double y) { return std::isnan(x) || std::isnan(y) ? std::numeric_limits<double>::quiet_NaN() : std::min(x, y); };
-    auto max = [](double x, double y) { return std::isnan(x) || std::isnan(y) ? std::numeric_limits<double>::quiet_NaN() : std::max(x, y); };
+    auto min = [](double x, double y) {
+        if (std::isnan(x) || std::isnan(y)) return std::numeric_limits<double>::quiet_NaN();
+        if (x == 0 && y == 0) return std::signbit(x) || std::signbit(y) ? -0.0 : 0.0;
+        return std::min(x, y);
+    };
+    auto max = [](double x, double y) {
+        if (std::isnan(x) || std::isnan(y)) return std::numeric_limits<double>::quiet_NaN();
+        if (x == 0 && y == 0) return std::signbit(x) && std::signbit(y) ? -0.0 : 0.0;
+        return std::max(x, y);
+    };
     return {min(a, d), min(b, e), min(c, f), max(a, d), max(b, e), max(c, f)};
 }
 
@@ -261,17 +313,20 @@ double boxDistance(Box const& b, double x, double y, double z) {
 std::string fillText(std::string_view text, std::unordered_map<std::string, std::string> const& vars) {
     std::string s(text);
     for (std::size_t i = 0; (i = s.find("\\n", i)) != std::string::npos; ++i) s.replace(i, 2, "\n");
-    static const std::regex re(R"(\{([a-zA-Z0-9_]+)\})");
     std::string out;
-    std::size_t at = 0;
-    for (std::sregex_iterator i(s.begin(), s.end(), re), end; i != end; ++i) {
-        auto pos = static_cast<std::size_t>(i->position());
-        out.append(s, at, pos - at);
-        auto v = vars.find(lower((*i)[1].str()));
-        out += v == vars.end() ? i->str() : v->second;
-        at = pos + static_cast<std::size_t>(i->length());
+    for (std::size_t i = 0; i < s.size();) {
+        if (s[i] == '{') {
+            std::size_t end = i + 1;
+            while (end < s.size() && nameChar(s[end])) ++end;
+            if (end > i + 1 && end < s.size() && s[end] == '}') {
+                auto v = vars.find(lower(s.substr(i + 1, end - i - 1)));
+                out += v == vars.end() ? s.substr(i, end - i + 1) : v->second;
+                i = end + 1;
+                continue;
+            }
+        }
+        out += s[i++];
     }
-    out.append(s, at);
     return out;
 }
 
@@ -293,14 +348,20 @@ bool idMatcher(std::string_view patterns, std::string_view id) { return idMatche
 
 std::optional<double> parseDuration(std::string_view text) {
     auto s = lower(trim(text));
-    // ECMAScript whitespace is Unicode, unlike std::regex's C-locale \s.
-    static const std::regex re(R"(^([0-9]+(?:\.[0-9]+)?)(.*)$)");
-    std::smatch m;
-    if (!std::regex_match(s, m, re)) return std::nullopt;
-    auto suffix = trim(m[2].str());
+    // Scan the JS grammar without std::regex's recursive stack growth.
+    std::size_t i = 0;
+    while (i < s.size() && digit(s[i])) ++i;
+    if (i == 0) return std::nullopt;
+    if (i < s.size() && s[i] == '.') {
+        auto start = ++i;
+        while (i < s.size() && digit(s[i])) ++i;
+        if (i == start) return std::nullopt;
+    }
+    auto numeric = std::string_view(s).substr(0, i);
+    auto suffix = trim(std::string_view(s).substr(i));
     double mult = suffix.empty() || suffix == "s" ? 1 : suffix == "m" ? 60 : suffix == "h" ? 3600 : suffix == "d" ? 86400 : 0;
     if (mult == 0) return std::nullopt;
-    double ticks = decimal(m[1].str()) * mult * 20;
+    double ticks = decimal(numeric) * mult * 20;
     // All accepted durations are nonnegative. Don't use floor(x+.5), which
     // spuriously rounds the double immediately below 0.5 up.
     double whole = std::floor(ticks);
@@ -320,7 +381,6 @@ EnchantsResult parseEnchants(std::string_view text) {
     if (s.empty()) return out;
     auto lc = lower(s);
     if (lc == "none" || lc == "clear" || lc == "remove") { out.none = true; return out; }
-    static const std::regex digits(R"(^[0-9]+$)"), name(R"(^[a-z_]+$)");
     for (auto const& raw : split(s, ",;")) {
         auto entry = trim(raw);
         if (entry.empty()) continue;
@@ -328,12 +388,14 @@ EnchantsResult parseEnchants(std::string_view text) {
         std::replace(plain.begin(), plain.end(), ':', ' ');
         auto parts = words(plain);
         double level = 1;
-        if (parts.size() > 1 && std::regex_match(parts.back(), digits)) { level = decimal(parts.back()); parts.pop_back(); }
+        if (parts.size() > 1 && allDigits(parts.back())) { level = decimal(parts.back()); parts.pop_back(); }
         if (parts.size() > 1 && lower(parts[0]) == "minecraft") parts.erase(parts.begin());
         std::string id;
         for (std::size_t i = 0; i < parts.size(); ++i) { if (i) id += '_'; id += parts[i]; }
         id = lower(std::move(id));
-        if (!std::regex_match(id, name)) { out.errors.push_back("Enchant: bad name \"" + entry + "\""); continue; }
+        if (id.empty() || !std::all_of(id.begin(), id.end(), [](char c) { return (c >= 'a' && c <= 'z') || c == '_'; })) {
+            out.errors.push_back("Enchant: bad name \"" + entry + "\""); continue;
+        }
         if (level < 1) { out.errors.push_back("Enchant: level must be at least 1 in \"" + entry + "\""); continue; }
         out.list.push_back({std::move(id), static_cast<int>(std::min(255.0, level))});
     }
@@ -357,14 +419,14 @@ PfdcutResult parsePfdcut(std::string_view raw, std::string_view defaultDim) {
     PfdcutResult out;
     if (s.empty()) { out.empty = true; return out; }
     out.dim = defaultDim;
-    static const std::regex dim(R"((overworld|nether|the_end|end)$)", std::regex::icase);
-    std::smatch m;
-    if (std::regex_search(s, m, dim)) {
-        auto d = lower(m[1].str());
+    auto lc = lower(s);
+    for (std::string_view d : {"overworld", "nether", "the_end", "end"}) {
+        if (!lc.ends_with(d)) continue;
         out.dim = d == "end" ? "the_end" : d;
-        // JS String.replace removes the FIRST occurrence of dm[0], not
-        // necessarily the suffix matched by the dimension regexp.
-        s.erase(s.find(m.str()), m.length());
+        auto matched = s.substr(s.size() - d.size());
+        // JS String.replace removes the FIRST occurrence of dm[0].
+        s.erase(s.find(matched), matched.size());
+        break;
     }
     auto n = coordinates(s);
     if (n.size() != 3 && n.size() != 6) { out.err = coordinateError(n.size()); out.dim.clear(); return out; }
@@ -374,7 +436,6 @@ PfdcutResult parsePfdcut(std::string_view raw, std::string_view defaultDim) {
 
 LootResult parseLoot(std::string_view text) {
     LootResult out;
-    static const std::regex range(R"(^([0-9]+)\s*-\s*([0-9]+)$)"), single(R"(^[0-9]+$)");
     for (auto const& raw : split(text, ";")) {
         auto entry = trim(raw);
         if (entry.empty()) continue;
@@ -388,11 +449,11 @@ LootResult parseLoot(std::string_view text) {
             // Normalize only ECMAScript whitespace around the hyphen;
             // count digits themselves must remain contiguous.
             auto hyphen = f[1].find('-');
-            if (hyphen != std::string::npos && std::regex_match(trim(std::string_view(f[1]).substr(0, hyphen)), single)
-                && std::regex_match(trim(std::string_view(f[1]).substr(hyphen + 1)), single)) {
+            if (hyphen != std::string::npos && allDigits(trim(std::string_view(f[1]).substr(0, hyphen)))
+                && allDigits(trim(std::string_view(f[1]).substr(hyphen + 1)))) {
                 min = decimal(trim(std::string_view(f[1]).substr(0, hyphen)));
                 max = decimal(trim(std::string_view(f[1]).substr(hyphen + 1)));
-            } else if (std::regex_match(f[1], single)) min = max = decimal(f[1]);
+            } else if (allDigits(f[1])) min = max = decimal(f[1]);
             else { out.errors.push_back("Loot: bad count \"" + f[1] + "\" for " + id + " (use 4 or 1-4)"); continue; }
         }
         min = std::clamp(min, 0.0, 64.0);
@@ -401,6 +462,7 @@ LootResult parseLoot(std::string_view text) {
         auto read = [&f](std::size_t i, double def, double lo, double hi) {
             if (i >= f.size() || f[i].empty()) return def;
             double n = number(f[i]);
+            if (n == 0 && lo == 0) return 0.0; // Math.max(+0, -0).
             return std::isfinite(n) ? std::clamp(n, lo, hi) : std::numeric_limits<double>::quiet_NaN();
         };
         double chance = read(2, 100, 0, 100), splitChance = read(3, 0, 0, 100), parts = read(4, 2, 1, 64), life = read(5, 0, 0, 2147483647);
